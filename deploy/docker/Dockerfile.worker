@@ -13,7 +13,7 @@ ENV LDFLAGS="-s -w \
   -X github.com/inroad/inroad/internal/platform/version.Date=${DATE}"
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="${LDFLAGS}" -o /out/worker ./cmd/worker
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN adduser -D -u 10001 inroad
 COPY --from=build /out/worker /usr/local/bin/worker
 COPY deploy/docker/load-secrets.sh /usr/local/bin/load-secrets.sh
